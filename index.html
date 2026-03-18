@@ -11,21 +11,17 @@
     <meta name="author" content="Jatin Ahir" />
     <meta property="og:title" content="Jatin Ahir | Java Backend & Full Stack Developer" />
     <meta property="og:description" content="Personal portfolio of Jatin Ahir — Java Backend & Full Stack Developer." />
-    <meta property="og:type" content="website" />
     <title>Jatin Ahir | Java Backend & Full Stack Developer</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap"
         rel="stylesheet" />
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-    <!-- AOS Animation -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css" />
@@ -33,780 +29,617 @@
 
 <body>
 
-    <!-- ===== PARTICLES BACKGROUND ===== -->
-    <canvas id="particles-canvas"></canvas>
+    <!-- ========== READING PROGRESS ========== -->
+    <div id="reading-progress"></div>
 
-    <!-- ===== NAVBAR ===== -->
+    <!-- ========== CUSTOM CURSOR ========== -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- ========== CANVAS BG ========== -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ========== NAVBAR ========== -->
     <nav class="navbar" id="navbar">
-        <div class="nav-container">
+        <div class="nav-inner">
             <a href="#home" class="nav-logo">
-                <span class="logo-bracket">&lt;</span>Jatin<span class="logo-dot">.</span>dev<span
-                    class="logo-bracket">/&gt;</span>
+                <span class="logo-caret">&gt;</span>_jatin.dev
             </a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li><a href="Jatin's_Resume.pdf" class="nav-cta" target="_blank" download>Resume</a></li>
+                <li><a href="#about" class="nav-link" data-label="01">About</a></li>
+                <li><a href="#skills" class="nav-link" data-label="02">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-label="03">Projects</a></li>
+                <li><a href="#experience" class="nav-link" data-label="04">Experience</a></li>
+                <li><a href="#contact" class="nav-link" data-label="05">Contact</a></li>
+                <li><a href="Jatin's_Resume.pdf" class="nav-resume" target="_blank">Resume <i
+                            class="fas fa-arrow-up-right-from-square"></i></a></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
 
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ========== HERO ========== -->
     <section class="hero" id="home">
-        <div class="hero-split">
+        <div class="hero-grid">
 
-            <!-- LEFT: Text Content -->
-            <div class="hero-left">
-                <p class="hero-greeting" data-aos="fade-down" data-aos-delay="0">
-                    <span class="hero-greeting-dot"></span> Available for opportunities
-                </p>
-                <h1 class="hero-name" data-aos="fade-right" data-aos-delay="100">Jatin<br><span
-                        class="hero-name-accent">Ahir</span></h1>
-                <div class="hero-role" data-aos="fade-right" data-aos-delay="200">
-                    <span class="typed-prefix">I'm a </span>
-                    <span id="typed-text" class="typed-text"></span>
-                    <span class="typed-cursor">|</span>
+            <!-- LEFT: Terminal -->
+            <div class="hero-terminal-wrap">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="t-dot t-red"></span>
+                            <span class="t-dot t-yellow"></span>
+                            <span class="t-dot t-green"></span>
+                        </div>
+                        <span class="terminal-title">bash — jatin@portfolio: ~</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="t-line t-dim">Last login: Mon Mar 18 20:47:00 IST 2026</div>
+                        <div class="t-line t-dim">JatinOS v2.5 — All systems operational.</div>
+                        <div class="t-line t-blank"></div>
+                        <!-- Lines injected by JS -->
+                    </div>
                 </div>
-                <p class="hero-tagline" data-aos="fade-right" data-aos-delay="300">
-                    Building scalable systems that solve real problems.
-                </p>
-                <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i> View My Work
+                <div class="hero-cta-row">
+                    <a href="#projects" class="btn-primary mag-btn" id="cta-work">
+                        <span>View My Work</span>
+                        <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="Jatin's_Resume.pdf" class="btn btn-secondary" download>
-                        <i class="fas fa-download"></i> Download Resume
+                    <a href="Jatin's_Resume.pdf" target="_blank" class="btn-ghost mag-btn" id="cta-resume">
+                        <span>View CV</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
-                <div class="hero-socials" data-aos="fade-up" data-aos-delay="500">
-                    <a href="https://github.com/Jatin2257" target="_blank" aria-label="GitHub" class="social-icon">
-                        <i class="fab fa-github"></i>
-                        <span class="social-tooltip">GitHub</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/jatin-ahir-09b495240/" target="_blank" aria-label="LinkedIn"
-                        class="social-icon">
-                        <i class="fab fa-linkedin-in"></i>
-                        <span class="social-tooltip">LinkedIn</span>
-                    </a>
-                    <a href="mailto:katariyajatin247@gmail.com" aria-label="Email" class="social-icon">
-                        <i class="fas fa-envelope"></i>
-                        <span class="social-tooltip">Email</span>
-                    </a>
+                <div class="hero-socials">
+                    <a href="https://github.com/Jatin2257" target="_blank" aria-label="GitHub"><i
+                            class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/jatin-ahir-09b495240/" target="_blank" aria-label="LinkedIn"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:katariyajatin247@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
 
-            <!-- RIGHT: Profile Photo -->
-            <div class="hero-right" data-aos="zoom-in" data-aos-delay="200">
-                <div class="hero-photo-wrap">
-                    <!-- Orbiting ring -->
-                    <div class="hero-orbit">
-                        <div class="orbit-dot orbit-dot--1"></div>
-                        <div class="orbit-dot orbit-dot--2"></div>
-                    </div>
-                    <!-- Glow rings -->
-                    <div class="hero-glow-ring hero-glow-ring--1"></div>
-                    <div class="hero-glow-ring hero-glow-ring--2"></div>
-                    <!-- Photo frame -->
-                    <div class="hero-photo-frame">
-                        <div class="hero-photo-inner">
-                            <!-- Replace src with your actual photo: <img src="photo.jpg" alt="Jatin Ahir" /> -->
-                            <div class="hero-photo-placeholder">
-                                <i class="fas fa-user"></i>
-                            </div>
+            <!-- RIGHT: Abstract Art -->
+            <div class="hero-art">
+                <div class="constellation-wrap">
+                    <div class="c-ring c-ring-1"></div>
+                    <div class="c-ring c-ring-2"></div>
+                    <div class="c-ring c-ring-3"></div>
+
+                    <div class="c-center">
+                        <div class="c-avatar">
+                            <i class="fas fa-user"></i>
                         </div>
                     </div>
-                    <!-- Floating tech badges -->
-                    <div class="float-badge float-badge--java"><i class="fab fa-java"></i> Java</div>
-                    <div class="float-badge float-badge--spring"><i class="fas fa-leaf"></i> Spring</div>
-                    <div class="float-badge float-badge--aws"><i class="fab fa-aws"></i> AWS</div>
-                    <div class="float-badge float-badge--docker"><i class="fab fa-docker"></i> Docker</div>
+
+                    <!-- Orbit dots -->
+                    <div class="orbit orbit-1">
+                        <div class="orbit-badge badge-java"><i class="fab fa-java"></i></div>
+                    </div>
+                    <div class="orbit orbit-2">
+                        <div class="orbit-badge badge-spring"><i class="fas fa-leaf"></i><span>Spring</span></div>
+                    </div>
+                    <div class="orbit orbit-3">
+                        <div class="orbit-badge badge-docker"><i class="fab fa-docker"></i></div>
+                    </div>
+                    <div class="orbit orbit-4">
+                        <div class="orbit-badge badge-aws"><i class="fab fa-aws"></i></div>
+                    </div>
+                    <div class="orbit orbit-5">
+                        <div class="orbit-badge badge-k8s"><i class="fas fa-dharmachakra"></i><span>K8s</span></div>
+                    </div>
+                    <div class="orbit orbit-6">
+                        <div class="orbit-badge badge-ai"><i class="fas fa-brain"></i></div>
+                    </div>
+                </div>
+
+                <!-- Status card -->
+                <div class="status-card">
+                    <span class="status-pulse"></span>
+                    <span>Available for opportunities</span>
                 </div>
             </div>
+
         </div>
 
         <!-- Scroll indicator -->
-        <div class="hero-scroll-indicator">
-            <div class="scroll-arrow">
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <span>Scroll Down</span>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>SCROLL</span>
         </div>
     </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
+    <!-- ========== TECH MARQUEE ========== -->
+    <div class="marquee-section" aria-hidden="true">
+        <div class="marquee-track marquee-left">
+            <div class="marquee-inner">
+                <span>Java</span><span>Spring
+                    Boot</span><span>Microservices</span><span>Kafka</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>PostgreSQL</span><span>MongoDB</span><span>REST
+                    APIs</span><span>React.js</span><span>Gemini AI</span><span>Langchain4j</span><span>CI/CD</span>
+                <span>Java</span><span>Spring
+                    Boot</span><span>Microservices</span><span>Kafka</span><span>Redis</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>PostgreSQL</span><span>MongoDB</span><span>REST
+                    APIs</span><span>React.js</span><span>Gemini AI</span><span>Langchain4j</span><span>CI/CD</span>
+            </div>
+        </div>
+        <div class="marquee-track marquee-right">
+            <div class="marquee-inner">
+                <span>System Design</span><span>OOP</span><span>GitHub
+                    Actions</span><span>Linux</span><span>Hibernate</span><span>Maven</span><span>Liferay
+                    DXP</span><span>DDD</span><span>TDD</span><span>Agile/Scrum</span><span>Cloud
+                    Native</span><span>Event-Driven</span><span>JWT Auth</span><span>Spring Security</span>
+                <span>System Design</span><span>OOP</span><span>GitHub
+                    Actions</span><span>Linux</span><span>Hibernate</span><span>Maven</span><span>Liferay
+                    DXP</span><span>DDD</span><span>TDD</span><span>Agile/Scrum</span><span>Cloud
+                    Native</span><span>Event-Driven</span><span>JWT Auth</span><span>Spring Security</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
     <section class="section" id="about">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">Get To Know</span>
-                <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            <div class="section-eyebrow reveal-up">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-code">// 01 — about</span>
+                <span class="eyebrow-line"></span>
             </div>
+            <h2 class="section-heading reveal-up">Who I <span class="accent-text">Am</span></h2>
 
-            <div class="about-grid">
-                <div class="about-photo-wrap" data-aos="fade-right" data-aos-delay="100">
-                    <div class="about-photo-frame">
-                        <div class="about-photo-placeholder">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <div class="about-photo-border"></div>
+            <div class="bento-grid">
+
+                <!-- Card: Bio -->
+                <div class="bento-card bento-bio reveal-up">
+                    <div class="card-tag">bio.md</div>
+                    <h3 class="bento-name">Jatin Ahir</h3>
+                    <p class="bento-role">Java Backend & Full Stack Developer</p>
+                    <p class="bento-text">Passionate about architecting scalable backend systems. I live in the
+                        intersection of <strong>Java engineering</strong>, <strong>cloud infrastructure</strong>, and
+                        <strong>AI integration</strong>. My systems don't just run — they think.
+                    </p>
+                    <a href="#contact" class="inline-link">Let's Talk <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Card: Stats -->
+                <div class="bento-card bento-stats reveal-up" data-delay="100">
+                    <div class="bento-stat">
+                        <span class="stat-big" data-count="3">0</span>
+                        <span class="stat-sup">+</span>
+                        <span class="stat-tag">Years Coding</span>
                     </div>
-                    <div class="about-stats">
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="3">0</span><span class="stat-plus">+</span>
-                            <span class="stat-label">Years Coding</span>
+                    <div class="bento-stat">
+                        <span class="stat-big" data-count="10">0</span>
+                        <span class="stat-sup">+</span>
+                        <span class="stat-tag">Projects Built</span>
+                    </div>
+                    <div class="bento-stat">
+                        <span class="stat-big" data-count="20">0</span>
+                        <span class="stat-sup">+</span>
+                        <span class="stat-tag">Technologies</span>
+                    </div>
+                </div>
+
+                <!-- Card: Location -->
+                <div class="bento-card bento-loc reveal-up" data-delay="150">
+                    <div class="loc-globe">🌏</div>
+                    <div class="loc-info">
+                        <strong>Ahmedabad, Gujarat</strong>
+                        <span>India · IST (GMT+5:30)</span>
+                    </div>
+                    <div class="loc-avail">
+                        <span class="avail-dot"></span> Open to Remote & On-site
+                    </div>
+                </div>
+
+                <!-- Card: Currently -->
+                <div class="bento-card bento-now reveal-up" data-delay="200">
+                    <div class="card-tag">current_build.log</div>
+                    <div class="now-item">
+                        <i class="fas fa-code"></i>
+                        <span>Building AI-powered microservices</span>
+                    </div>
+                    <div class="now-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>B.E. Computer Eng. | CGPA 8.34</span>
+                    </div>
+                    <div class="now-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>AWS Solutions Architect (in progress)</span>
+                    </div>
+                </div>
+
+                <!-- Card: Stack bar -->
+                <div class="bento-card bento-stack reveal-up" data-delay="250">
+                    <div class="card-tag">expertise.json</div>
+                    <div class="stack-bars">
+                        <div class="sbar"><span>Java / Spring Boot</span>
+                            <div class="sbar-track">
+                                <div class="sbar-fill" data-w="92"></div>
+                            </div><em>92%</em>
                         </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
-                            <span class="stat-label">Projects</span>
+                        <div class="sbar"><span>Microservices & APIs</span>
+                            <div class="sbar-track">
+                                <div class="sbar-fill" data-w="88"></div>
+                            </div><em>88%</em>
                         </div>
-                        <div class="stat-card">
-                            <span class="stat-number" data-count="15">0</span><span class="stat-plus">+</span>
-                            <span class="stat-label">Technologies</span>
+                        <div class="sbar"><span>Docker & Kubernetes</span>
+                            <div class="sbar-track">
+                                <div class="sbar-fill" data-w="80"></div>
+                            </div><em>80%</em>
+                        </div>
+                        <div class="sbar"><span>AWS Cloud</span>
+                            <div class="sbar-track">
+                                <div class="sbar-fill" data-w="75"></div>
+                            </div><em>75%</em>
+                        </div>
+                        <div class="sbar"><span>React & Frontend</span>
+                            <div class="sbar-track">
+                                <div class="sbar-fill" data-w="78"></div>
+                            </div><em>78%</em>
                         </div>
                     </div>
                 </div>
 
-                <div class="about-content" data-aos="fade-left" data-aos-delay="200">
-                    <h3 class="about-subtitle">Java Backend &amp; Full Stack Developer</h3>
-                    <p class="about-bio">
-                        I'm a passionate software engineer with a strong focus on building scalable backend systems
-                        using <strong>Java</strong> and <strong>Spring Boot</strong>. I love architecting
-                        <strong>microservices</strong>, deploying on cloud infrastructure, and integrating AI
-                        capabilities into real-world applications.
-                    </p>
-                    <p class="about-bio">
-                        Currently exploring the intersection of <strong>AI/ML</strong> with backend engineering —
-                        building intelligent systems that don't just run fast, but think smart. My work spans healthcare
-                        platforms, e-commerce systems, and enterprise ticketing solutions.
-                    </p>
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div>
-                                <strong>B.E. Computer Engineering</strong>
-                                <span>Vishwakarma Govt. Engineering College, Ahmedabad — CPI 8.22</span>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Location</strong>
-                                <span>Ahmedabad, Gujarat, India</span>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-briefcase"></i>
-                            <div>
-                                <strong>Open To</strong>
-                                <span>Full-time roles, Freelance &amp; Remote opportunities</span>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary" style="margin-top: 1.5rem;">Let's Talk <i
-                            class="fas fa-arrow-right"></i></a>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== SKILLS SECTION ===== -->
-    <section class="section section-alt" id="skills">
+    <!-- ========== SKILLS ========== -->
+    <section class="section section-dark" id="skills">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">What I Use</span>
-                <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+            <div class="section-eyebrow reveal-up">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-code">// 02 — skills</span>
+                <span class="eyebrow-line"></span>
+            </div>
+            <h2 class="section-heading reveal-up">My <span class="accent-text">Arsenal</span></h2>
+
+            <!-- Tab nav -->
+            <div class="skills-tabs reveal-up">
+                <button class="stab active" data-tab="backend">Backend</button>
+                <button class="stab" data-tab="cloud">Cloud & DevOps</button>
+                <button class="stab" data-tab="frontend">Frontend</button>
+                <button class="stab" data-tab="database">Databases</button>
+                <button class="stab" data-tab="ai">AI & Tools</button>
             </div>
 
-            <div class="skills-grid">
+            <!-- Panels -->
+            <div class="skills-panels">
 
-                <!-- Backend -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-server skill-cat-icon"></i>
-                        <h3>Backend</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">Java</span>
-                        <span class="skill-badge">Spring Boot</span>
-                        <span class="skill-badge">Spring MVC</span>
-                        <span class="skill-badge">Microservices</span>
-                        <span class="skill-badge">Hibernate</span>
-                        <span class="skill-badge">REST APIs</span>
-                        <span class="skill-badge">Kafka</span>
-                        <span class="skill-badge">Redis</span>
+                <div class="skills-panel active" id="panel-backend">
+                    <div class="hex-grid">
+                        <div class="hex-cell"><i class="fab fa-java"></i><span>Java</span></div>
+                        <div class="hex-cell"><i class="fas fa-leaf"></i><span>Spring Boot</span></div>
+                        <div class="hex-cell"><i class="fas fa-plug"></i><span>Spring MVC</span></div>
+                        <div class="hex-cell"><i class="fas fa-project-diagram"></i><span>Microservices</span></div>
+                        <div class="hex-cell"><i class="fas fa-database"></i><span>Hibernate</span></div>
+                        <div class="hex-cell"><i class="fas fa-exchange-alt"></i><span>REST APIs</span></div>
+                        <div class="hex-cell accent-hex"><i class="fas fa-stream"></i><span>Kafka</span></div>
+                        <div class="hex-cell"><i class="fas fa-fire"></i><span>Redis</span></div>
+                        <div class="hex-cell"><i class="fas fa-shield-alt"></i><span>Spring Security</span></div>
                     </div>
                 </div>
 
-                <!-- Cloud & DevOps -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="150">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-cloud skill-cat-icon"></i>
-                        <h3>Cloud &amp; DevOps</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">AWS</span>
-                        <span class="skill-badge">Docker</span>
-                        <span class="skill-badge">Kubernetes</span>
-                        <span class="skill-badge">CI/CD</span>
-                        <span class="skill-badge">GitHub Actions</span>
-                        <span class="skill-badge">Linux</span>
+                <div class="skills-panel" id="panel-cloud">
+                    <div class="hex-grid">
+                        <div class="hex-cell accent-hex"><i class="fab fa-aws"></i><span>AWS</span></div>
+                        <div class="hex-cell"><i class="fab fa-docker"></i><span>Docker</span></div>
+                        <div class="hex-cell"><i class="fas fa-dharmachakra"></i><span>Kubernetes</span></div>
+                        <div class="hex-cell"><i class="fas fa-code-branch"></i><span>CI/CD</span></div>
+                        <div class="hex-cell"><i class="fab fa-github"></i><span>GitHub Actions</span></div>
+                        <div class="hex-cell"><i class="fas fa-terminal"></i><span>Linux</span></div>
+                        <div class="hex-cell"><i class="fas fa-server"></i><span>AWS EKS</span></div>
                     </div>
                 </div>
 
-                <!-- Frontend -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-palette skill-cat-icon"></i>
-                        <h3>Frontend</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">React.js</span>
-                        <span class="skill-badge">HTML5</span>
-                        <span class="skill-badge">CSS3</span>
-                        <span class="skill-badge">JavaScript</span>
-                        <span class="skill-badge">Thymeleaf</span>
+                <div class="skills-panel" id="panel-frontend">
+                    <div class="hex-grid">
+                        <div class="hex-cell accent-hex"><i class="fab fa-react"></i><span>React.js</span></div>
+                        <div class="hex-cell"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                        <div class="hex-cell"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                        <div class="hex-cell"><i class="fab fa-js"></i><span>JavaScript</span></div>
+                        <div class="hex-cell"><i class="fas fa-leaf"></i><span>Thymeleaf</span></div>
                     </div>
                 </div>
 
-                <!-- Databases -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="250">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-database skill-cat-icon"></i>
-                        <h3>Databases</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">PostgreSQL</span>
-                        <span class="skill-badge">MySQL</span>
-                        <span class="skill-badge">MongoDB</span>
-                        <span class="skill-badge">Redis</span>
+                <div class="skills-panel" id="panel-database">
+                    <div class="hex-grid">
+                        <div class="hex-cell accent-hex"><i class="fas fa-database"></i><span>PostgreSQL</span></div>
+                        <div class="hex-cell"><i class="fas fa-database"></i><span>MySQL</span></div>
+                        <div class="hex-cell"><i class="fas fa-leaf"></i><span>MongoDB</span></div>
+                        <div class="hex-cell"><i class="fas fa-fire"></i><span>Redis</span></div>
                     </div>
                 </div>
 
-                <!-- AI & Tools -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-brain skill-cat-icon"></i>
-                        <h3>AI &amp; Tools</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">AI Integration</span>
-                        <span class="skill-badge">Langchain4j</span>
-                        <span class="skill-badge">Gemini API</span>
-                        <span class="skill-badge">Git</span>
-                        <span class="skill-badge">Liferay DXP</span>
-                        <span class="skill-badge">Maven</span>
+                <div class="skills-panel" id="panel-ai">
+                    <div class="hex-grid">
+                        <div class="hex-cell accent-hex"><i class="fas fa-brain"></i><span>Gemini AI</span></div>
+                        <div class="hex-cell"><i class="fas fa-link"></i><span>Langchain4j</span></div>
+                        <div class="hex-cell"><i class="fas fa-robot"></i><span>AI Integration</span></div>
+                        <div class="hex-cell"><i class="fas fa-boxes"></i><span>Maven</span></div>
+                        <div class="hex-cell"><i class="fab fa-git-alt"></i><span>Git</span></div>
+                        <div class="hex-cell"><i class="fas fa-layer-group"></i><span>Liferay DXP</span></div>
                     </div>
                 </div>
 
-                <!-- Principles -->
-                <div class="skill-category" data-aos="fade-up" data-aos-delay="350">
-                    <div class="skill-cat-header">
-                        <i class="fas fa-cogs skill-cat-icon"></i>
-                        <h3>Principles</h3>
-                    </div>
-                    <div class="skill-badges">
-                        <span class="skill-badge">System Design</span>
-                        <span class="skill-badge">OOP</span>
-                        <span class="skill-badge">DDD</span>
-                        <span class="skill-badge">Agile</span>
-                        <span class="skill-badge">TDD</span>
-                        <span class="skill-badge">Clean Code</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Proficiency bars for key skills -->
-            <div class="skill-bars-section" data-aos="fade-up" data-aos-delay="100">
-                <h3 class="skill-bars-title">Core Proficiency</h3>
-                <div class="skill-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-label"><span>Java &amp; Spring Boot</span><span
-                                class="skill-pct">92%</span></div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="92"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-label"><span>Microservices &amp; APIs</span><span
-                                class="skill-pct">88%</span></div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="88"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-label"><span>Docker &amp; Kubernetes</span><span
-                                class="skill-pct">80%</span></div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-label"><span>AWS Cloud</span><span class="skill-pct">75%</span></div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="75"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-label"><span>React &amp; Frontend</span><span class="skill-pct">78%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="78"></div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== PROJECTS SECTION ===== -->
+    <!-- ========== PROJECTS ========== -->
     <section class="section" id="projects">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">What I've Built</span>
-                <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <div class="section-eyebrow reveal-up">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-code">// 03 — projects</span>
+                <span class="eyebrow-line"></span>
             </div>
+            <h2 class="section-heading reveal-up">What I've <span class="accent-text">Built</span></h2>
 
-            <div class="projects-grid">
+            <div class="projects-list">
 
-                <!-- Project 1: MediAssist AI -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-card-inner">
-                        <div class="project-header">
-                            <div class="project-icon">
-                                <i class="fas fa-heartbeat"></i>
+                <!-- Project 01 -->
+                <div class="project-item reveal-up" data-delay="0">
+                    <div class="project-num">01</div>
+                    <div class="project-content">
+                        <div class="project-top">
+                            <div>
+                                <h3 class="project-title">MediAssist AI</h3>
+                                <p class="project-sub">Healthcare Microservices Platform</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Jatin2257" target="_blank" class="project-link"
-                                    aria-label="GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="#" class="project-link" aria-label="Live Demo">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">MediAssist AI</h3>
-                            <p class="project-desc">
-                                Healthcare microservices platform with AI-powered symptom analysis. Features patient
-                                management, appointment scheduling, intelligent diagnosis assistance, and real-time
-                                health monitoring with Kafka event streaming.
-                            </p>
-                            <div class="project-highlights">
-                                <span><i class="fas fa-check-circle"></i> AI Symptom Analysis</span>
-                                <span><i class="fas fa-check-circle"></i> Kafka Event Streaming</span>
-                                <span><i class="fas fa-check-circle"></i> Microservices Architecture</span>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Jatin2257" target="_blank" class="plink"><i
+                                        class="fab fa-github"></i> Code</a>
+                                <a href="#" class="plink plink-live"><i class="fas fa-arrow-up-right-from-square"></i>
+                                    Demo</a>
                             </div>
                         </div>
-                        <div class="project-footer">
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Spring Boot</span>
-                                <span class="tag">Kafka</span>
-                                <span class="tag">Docker</span>
-                                <span class="tag">Gemini AI</span>
-                                <span class="tag">PostgreSQL</span>
-                            </div>
+                        <p class="project-desc">Healthcare microservices platform with AI-powered symptom analysis.
+                            Features patient management, appointment scheduling, intelligent diagnosis assistance, and
+                            real-time health monitoring with Kafka event streaming.</p>
+                        <div class="project-tags-row">
+                            <span>Java</span><span>Spring Boot</span><span>Kafka</span><span>Docker</span><span>Gemini
+                                AI</span><span>PostgreSQL</span><span>Kubernetes</span>
                         </div>
+                    </div>
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-heartbeat proj-icon"></i>
                     </div>
                 </div>
 
-                <!-- Project 2: Rapid Grocer -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-card-inner">
-                        <div class="project-header">
-                            <div class="project-icon">
-                                <i class="fas fa-shopping-cart"></i>
+                <!-- Project 02 -->
+                <div class="project-item reveal-up" data-delay="100">
+                    <div class="project-num">02</div>
+                    <div class="project-content">
+                        <div class="project-top">
+                            <div>
+                                <h3 class="project-title">Rapid Grocer</h3>
+                                <p class="project-sub">Full-Stack E-Commerce Platform</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Jatin2257" target="_blank" class="project-link"
-                                    aria-label="GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="#" class="project-link" aria-label="Live Demo">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Rapid Grocer</h3>
-                            <p class="project-desc">
-                                Full-stack grocery e-commerce platform with multi-role support for admins and customers.
-                                Features seamless product management, order tracking, and Hibernate ORM for optimized
-                                database operations.
-                            </p>
-                            <div class="project-highlights">
-                                <span><i class="fas fa-check-circle"></i> Multi-Role System</span>
-                                <span><i class="fas fa-check-circle"></i> Hibernate ORM</span>
-                                <span><i class="fas fa-check-circle"></i> React Frontend</span>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Jatin2257" target="_blank" class="plink"><i
+                                        class="fab fa-github"></i> Code</a>
+                                <a href="#" class="plink plink-live"><i class="fas fa-arrow-up-right-from-square"></i>
+                                    Demo</a>
                             </div>
                         </div>
-                        <div class="project-footer">
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Spring MVC</span>
-                                <span class="tag">Hibernate</span>
-                                <span class="tag">PostgreSQL</span>
-                                <span class="tag">React</span>
-                            </div>
+                        <p class="project-desc">Full-stack grocery e-commerce platform with multi-role support for
+                            admins and customers. Features seamless product management, order tracking, and Hibernate
+                            ORM for optimized database operations.</p>
+                        <div class="project-tags-row">
+                            <span>Java</span><span>Spring
+                                MVC</span><span>Hibernate</span><span>PostgreSQL</span><span>React</span>
                         </div>
+                    </div>
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-shopping-cart proj-icon"></i>
                     </div>
                 </div>
 
-                <!-- Project 3: Ticket Management System -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-card-inner">
-                        <div class="project-header">
-                            <div class="project-icon">
-                                <i class="fas fa-ticket-alt"></i>
+                <!-- Project 03 -->
+                <div class="project-item reveal-up" data-delay="200">
+                    <div class="project-num">03</div>
+                    <div class="project-content">
+                        <div class="project-top">
+                            <div>
+                                <h3 class="project-title">Ticket Management System</h3>
+                                <p class="project-sub">Enterprise Lifecycle Platform</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Jatin2257" target="_blank" class="project-link"
-                                    aria-label="GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="#" class="project-link" aria-label="Live Demo">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Ticket Management System</h3>
-                            <p class="project-desc">
-                                Enterprise-grade ticket lifecycle management system built on Liferay DXP. Features
-                                advanced UI components, real-time status tracking, and REST API integration for
-                                efficient cross-system communication.
-                            </p>
-                            <div class="project-highlights">
-                                <span><i class="fas fa-check-circle"></i> Ticket Lifecycle</span>
-                                <span><i class="fas fa-check-circle"></i> REST API Integration</span>
-                                <span><i class="fas fa-check-circle"></i> Liferay DXP</span>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Jatin2257" target="_blank" class="plink"><i
+                                        class="fab fa-github"></i> Code</a>
+                                <a href="#" class="plink plink-live"><i class="fas fa-arrow-up-right-from-square"></i>
+                                    Demo</a>
                             </div>
                         </div>
-                        <div class="project-footer">
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Liferay DXP</span>
-                                <span class="tag">PostgreSQL</span>
-                                <span class="tag">REST APIs</span>
-                            </div>
+                        <p class="project-desc">Enterprise-grade ticket lifecycle management system built on Liferay
+                            DXP. Features advanced UI components, real-time status tracking, and REST API integration
+                            for efficient cross-system communication.</p>
+                        <div class="project-tags-row">
+                            <span>Java</span><span>Liferay DXP</span><span>PostgreSQL</span><span>REST APIs</span>
                         </div>
+                    </div>
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-ticket-alt proj-icon"></i>
                     </div>
                 </div>
 
             </div>
 
-            <div style="text-align:center; margin-top:2.5rem;" data-aos="fade-up">
-                <a href="https://github.com/Jatin2257" target="_blank" class="btn btn-secondary">
-                    <i class="fab fa-github"></i> View All on GitHub
+            <div class="projects-cta reveal-up">
+                <a href="https://github.com/Jatin2257" target="_blank" class="btn-ghost mag-btn">
+                    <i class="fab fa-github"></i> <span>View All Repos on GitHub</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ===== EXPERIENCE SECTION ===== -->
-    <section class="section section-alt" id="experience">
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="section section-dark" id="experience">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">My Journey</span>
-                <h2 class="section-title">Work <span class="highlight">Experience</span></h2>
+            <div class="section-eyebrow reveal-up">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-code">// 04 — experience</span>
+                <span class="eyebrow-line"></span>
             </div>
+            <h2 class="section-heading reveal-up">Work <span class="accent-text">History</span></h2>
 
-            <div class="timeline">
+            <!-- Git-log style timeline -->
+            <div class="gitlog reveal-up">
 
-                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card glass-card">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-role">Java Backend Developer</h3>
-                                <p class="timeline-company"><i class="fas fa-building"></i> [Company Name]</p>
-                            </div>
-                            <span class="timeline-date"><i class="fas fa-calendar"></i> 2024 – Present</span>
+                <!-- eClinicalWorks -->
+                <div class="gitlog-item">
+                    <div class="gl-hash">
+                        <span class="gl-sha">e3c1a07</span>
+                        <span class="gl-dot"></span>
+                    </div>
+                    <div class="gl-body">
+                        <div class="gl-meta">
+                            <span class="gl-type type-feat">feat</span>
+                            <span class="gl-title">Software Engineer</span>
+                            <span class="gl-date">Apr 2025 – Present</span>
                         </div>
-                        <ul class="timeline-achievements">
-                            <li>Designed and developed scalable RESTful microservices using Spring Boot and Kafka for
-                                event-driven architecture</li>
-                            <li>Containerized applications using Docker and orchestrated deployments with Kubernetes on
-                                AWS EKS</li>
-                            <li>Integrated AI capabilities (Gemini AI / Langchain4j) for intelligent feature development
-                            </li>
-                            <li>Reduced API response times by 40% through caching strategies with Redis and query
-                                optimization</li>
-                            <li>Implemented CI/CD pipelines with GitHub Actions for automated testing and deployment
-                            </li>
+                        <div class="gl-company"><i class="fas fa-building"></i> eClinicalWorks India Pvt Ltd
+                            &nbsp;·&nbsp; Ahmedabad</div>
+                        <ul class="gl-bullets">
+                            <li>Designed and delivered scalable features aligned with DIR requirements, ensuring high
+                                performance and reliability</li>
+                            <li>Executed feature testing (FT validation) ensuring high reliability and stability</li>
+                            <li>Collaborated using Bitbucket for version control and code reviews</li>
                         </ul>
+                        <div class="gl-tech"><span>Java</span><span>Spring Boot</span><span>Bitbucket</span><span>REST
+                                APIs</span></div>
                     </div>
                 </div>
 
-                <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card glass-card">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-role">Full Stack Developer Intern</h3>
-                                <p class="timeline-company"><i class="fas fa-building"></i> [Internship Company]</p>
-                            </div>
-                            <span class="timeline-date"><i class="fas fa-calendar"></i> 2023 – 2024</span>
+                <!-- Greycell Labs -->
+                <div class="gitlog-item">
+                    <div class="gl-hash">
+                        <span class="gl-sha">b9d2f33</span>
+                        <span class="gl-dot"></span>
+                    </div>
+                    <div class="gl-body">
+                        <div class="gl-meta">
+                            <span class="gl-type type-feat">feat</span>
+                            <span class="gl-title">Full Stack Java Developer</span>
+                            <span class="gl-date">Nov 2024 – March 2025</span>
                         </div>
-                        <ul class="timeline-achievements">
-                            <li>Built enterprise-grade ticket management system on Liferay DXP platform serving
-                                production workloads</li>
-                            <li>Developed RESTful APIs enabling seamless integration between modules and third-party
-                                services</li>
-                            <li>Collaborated with cross-functional teams following Agile/Scrum methodologies</li>
-                            <li>Implemented Hibernate ORM for complex database operations with PostgreSQL</li>
+                        <div class="gl-company"><i class="fas fa-building"></i> Greycell Labs Pvt. Ltd. &nbsp;·&nbsp;
+                            Ahmedabad</div>
+                        <ul class="gl-bullets">
+                            <li>Built dynamic UIs with React.js and optimized performance using Redux</li>
+                            <li>Developed RESTful APIs with Spring Boot ensuring smooth client-server integration</li>
                         </ul>
+                        <div class="gl-tech"><span>Java</span><span>Spring
+                                Boot</span><span>React.js</span><span>Redux</span><span>REST APIs</span></div>
+                    </div>
+                </div>
+
+                <!-- Tridhya Tech -->
+                <div class="gitlog-item">
+                    <div class="gl-hash">
+                        <span class="gl-sha">7d1bc44</span>
+                        <span class="gl-dot"></span>
+                    </div>
+                    <div class="gl-body">
+                        <div class="gl-meta">
+                            <span class="gl-type type-intern">trainee</span>
+                            <span class="gl-title">Java Developer – Trainee</span>
+                            <span class="gl-date">Jan 2024 – Jul 2024</span>
+                        </div>
+                        <div class="gl-company"><i class="fas fa-building"></i> Tridhya Tech Limited &nbsp;·&nbsp;
+                            Ahmedabad</div>
+                        <ul class="gl-bullets">
+                            <li>Implemented robust applications with Spring MVC and Spring Boot</li>
+                            <li>Gained hands-on exposure to OOP, multithreading, collections, and Liferay DXP</li>
+                        </ul>
+                        <div class="gl-tech"><span>Java</span><span>Spring MVC</span><span>Spring
+                                Boot</span><span>Liferay DXP</span><span>OOP</span></div>
                     </div>
                 </div>
 
             </div>
+
+            <!-- Education inline -->
+            <div class="edu-row reveal-up">
+                <div class="edu-mini">
+                    <div class="edu-icon-wrap"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="edu-info">
+                        <h4>B.E. Computer Engineering</h4>
+                        <p>Vishwakarma Government Engineering College, Ahmedabad</p>
+                        <span>2020 – 2024 &nbsp;·&nbsp; CPI 8.22 | CGPA 8.34</span>
+                    </div>
+                </div>
+                <div class="edu-mini">
+                    <div class="edu-icon-wrap"><i class="fas fa-school"></i></div>
+                    <div class="edu-info">
+                        <h4>Higher Secondary (12th)</h4>
+                        <p>Gujarat State Board — Science Stream</p>
+                        <span>2020 &nbsp;·&nbsp; Physics | Chemistry | Maths</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- ===== EDUCATION SECTION ===== -->
-    <section class="section" id="education">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">Academic Background</span>
-                <h2 class="section-title">My <span class="highlight">Education</span></h2>
-            </div>
+    <!-- ========== CONTACT ========== -->
+    <section class="section section-contact" id="contact">
+        <div class="container contact-container">
+            <div class="contact-card reveal-up">
+                <div class="cc-tag">// 05 — contact</div>
+                <h2 class="cc-heading">Let's <span class="accent-text">Build</span> Something</h2>
+                <p class="cc-sub">I'm open to full-time roles, freelance projects, and interesting tech conversations.
+                    My inbox is always open.</p>
 
-            <div class="education-grid">
+                <a href="mailto:katariyajatin247@gmail.com" class="cc-email mag-btn">
+                    <i class="fas fa-envelope"></i>
+                    katariyajatin247@gmail.com
+                </a>
 
-                <div class="education-card glass-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="edu-content">
-                        <h3 class="edu-degree">B.E. in Computer Engineering</h3>
-                        <p class="edu-institution">Vishwakarma Government Engineering College</p>
-                        <p class="edu-location"><i class="fas fa-map-marker-alt"></i> Ahmedabad, Gujarat</p>
-                        <div class="edu-meta">
-                            <span class="edu-date"><i class="fas fa-calendar"></i> 2020 – 2024</span>
-                            <span class="edu-score"><i class="fas fa-star"></i> CPI 8.22 | CGPA 8.34</span>
-                        </div>
-                        <div class="edu-highlights">
-                            <span class="edu-badge">Data Structures</span>
-                            <span class="edu-badge">OS</span>
-                            <span class="edu-badge">DBMS</span>
-                            <span class="edu-badge">Networking</span>
-                            <span class="edu-badge">Algorithms</span>
-                            <span class="edu-badge">Cloud Computing</span>
-                        </div>
-                    </div>
+                <div class="cc-links">
+                    <a href="https://github.com/Jatin2257" target="_blank" class="cc-link mag-btn">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/jatin-ahir-09b495240/" target="_blank" class="cc-link mag-btn">
+                        <i class="fab fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    <a href="Jatin's_Resume.pdf" target="_blank" class="cc-link mag-btn">
+                        <i class="fas fa-file-pdf"></i> Resume
+                    </a>
                 </div>
 
-                <div class="education-card glass-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="edu-icon edu-hsc"><i class="fas fa-school"></i></div>
-                    <div class="edu-content">
-                        <h3 class="edu-degree">Higher Secondary Certificate (12th)</h3>
-                        <p class="edu-institution">Gujarat State Board</p>
-                        <p class="edu-location"><i class="fas fa-map-marker-alt"></i> Gujarat</p>
-                        <div class="edu-meta">
-                            <span class="edu-date"><i class="fas fa-calendar"></i> 2020</span>
-                            <span class="edu-score"><i class="fas fa-star"></i> Science Stream</span>
-                        </div>
-                        <div class="edu-highlights">
-                            <span class="edu-badge">Physics</span>
-                            <span class="edu-badge">Chemistry</span>
-                            <span class="edu-badge">Mathematics</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CERTIFICATIONS SECTION ===== -->
-    <section class="section section-alt" id="certifications">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">Credentials</span>
-                <h2 class="section-title">Certifications &amp; <span class="highlight">Achievements</span></h2>
-            </div>
-
-            <div class="certs-grid">
-
-                <div class="cert-card glass-card" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="cert-icon">
-                        <i class="fab fa-aws"></i>
-                    </div>
-                    <div class="cert-body">
-                        <h4 class="cert-name">AWS Solutions Architect</h4>
-                        <p class="cert-issuer">Amazon Web Services</p>
-                        <span class="cert-status cert-status--ongoing">In Progress</span>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="cert-icon cert-icon--java">
-                        <i class="fab fa-java"></i>
-                    </div>
-                    <div class="cert-body">
-                        <h4 class="cert-name">Java SE Professional</h4>
-                        <p class="cert-issuer">Oracle</p>
-                        <span class="cert-status cert-status--completed">Completed</span>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="cert-icon cert-icon--docker">
-                        <i class="fab fa-docker"></i>
-                    </div>
-                    <div class="cert-body">
-                        <h4 class="cert-name">Docker &amp; Kubernetes Fundamentals</h4>
-                        <p class="cert-issuer">Cloud Native Computing Foundation</p>
-                        <span class="cert-status cert-status--completed">Completed</span>
-                    </div>
-                </div>
-
-                <div class="cert-card glass-card" data-aos="zoom-in" data-aos-delay="250">
-                    <div class="cert-icon cert-icon--spring">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <div class="cert-body">
-                        <h4 class="cert-name">Spring Boot Microservices</h4>
-                        <p class="cert-issuer">Udemy / Coursera</p>
-                        <span class="cert-status cert-status--completed">Completed</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CONTACT SECTION ===== -->
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">Get In Touch</span>
-                <h2 class="section-title">Contact <span class="highlight">Me</span></h2>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info" data-aos="fade-right" data-aos-delay="100">
-                    <p class="contact-intro">
-                        I'm open to new opportunities — whether it's a full-time role, freelance project, or just a tech
-                        conversation. My inbox is always open. 📩
-                    </p>
-                    <div class="contact-details">
-                        <a href="mailto:katariyajatin247@gmail.com" class="contact-detail-item">
-                            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <strong>Email</strong>
-                                <span>katariyajatin247@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="https://www.linkedin.com/in/jatin-ahir-09b495240/" target="_blank"
-                            class="contact-detail-item">
-                            <div class="contact-detail-icon"><i class="fab fa-linkedin"></i></div>
-                            <div>
-                                <strong>LinkedIn</strong>
-                                <span>jatin-ahir-09b495240</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/Jatin2257" target="_blank" class="contact-detail-item">
-                            <div class="contact-detail-icon"><i class="fab fa-github"></i></div>
-                            <div>
-                                <strong>GitHub</strong>
-                                <span>Jatin2257</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="contact-availability">
-                        <span class="availability-dot"></span>
-                        <span>Available for new opportunities</span>
-                    </div>
-                </div>
-
-                <div class="contact-form-wrap" data-aos="fade-left" data-aos-delay="200">
-                    <form class="contact-form glass-card" id="contact-form" novalidate>
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <div class="input-wrap">
-                                <i class="fas fa-user"></i>
-                                <input type="text" id="name" name="name" placeholder="John Doe" required />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <div class="input-wrap">
-                                <i class="fas fa-envelope"></i>
-                                <input type="email" id="email" name="email" placeholder="john@example.com" required />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <div class="input-wrap">
-                                <i class="fas fa-tag"></i>
-                                <input type="text" id="subject" name="subject"
-                                    placeholder="Job Opportunity / Collaboration" />
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <div class="input-wrap input-textarea">
-                                <i class="fas fa-comment"></i>
-                                <textarea id="message" name="message" rows="5"
-                                    placeholder="Hello Jatin, I'd love to discuss..." required></textarea>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-                            <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
-                            <span class="btn-loading hidden"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
-                        </button>
-                        <div class="form-success hidden" id="form-success">
-                            <i class="fas fa-check-circle"></i> Message sent successfully! I'll get back to you soon.
-                        </div>
-                    </form>
+                <div class="cc-avail">
+                    <span class="avail-dot"></span> Available for opportunities · Ahmedabad, India
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER ===== -->
+    <!-- ========== FOOTER ========== -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="logo-bracket">&lt;</span>Jatin<span class="logo-dot">.</span>dev<span
-                        class="logo-bracket">/&gt;</span>
-                </div>
-                <div class="footer-links">
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#contact">Contact</a>
-                </div>
+            <div class="footer-inner">
+                <span class="footer-logo"><span class="logo-caret">&gt;</span>_jatin.dev</span>
+                <span class="footer-copy">Designed & built by <strong>Jatin Ahir</strong> &copy; <span
+                        id="fyear"></span></span>
                 <div class="footer-socials">
                     <a href="https://github.com/Jatin2257" target="_blank" aria-label="GitHub"><i
                             class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/jatin-ahir-09b495240/" target="_blank" aria-label="LinkedIn"><i
-                            class="fab fa-linkedin"></i></a>
+                            class="fab fa-linkedin-in"></i></a>
                     <a href="mailto:katariyajatin247@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <p>Designed &amp; Built with <span class="heart">♥</span> by <strong>Jatin Ahir</strong> &copy; 2024</p>
             </div>
         </div>
     </footer>
 
-    <!-- Back to top button -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <!-- Back to top -->
+    <button id="back-top" aria-label="Back to top">
         <i class="fas fa-chevron-up"></i>
     </button>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 
